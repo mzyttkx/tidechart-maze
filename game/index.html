@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tidechart — The Drowned Maze</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <header id="hud">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true"></div>
+      <div>
+        <h1>TIDECHART</h1>
+        <p id="level-name">The Drowned Maze</p>
+      </div>
+    </div>
+    <div class="stat timer-stat">
+      <span class="stat-label">TIME</span>
+      <span class="stat-value" id="hud-time">00:00</span>
+      <span class="stat-sub" id="hud-par">par 01:30</span>
+    </div>
+    <div class="stat">
+      <span class="stat-label">STEPS</span>
+      <span class="stat-value" id="hud-steps">0</span>
+      <span class="stat-sub" id="hud-best">best —</span>
+    </div>
+    <div class="stat">
+      <span class="stat-label">BRASS KEYS</span>
+      <span class="stat-value" id="hud-keys">0 / 2</span>
+      <span class="stat-sub">to open the gate</span>
+    </div>
+    <div class="stat">
+      <span class="stat-label">CHARTED</span>
+      <span class="stat-value" id="hud-charted">0%</span>
+      <span class="stat-sub">of the maze</span>
+    </div>
+    <div class="hud-buttons">
+      <button id="btn-hint" type="button" title="Show a hint trail (+3s)">Hint +3s</button>
+      <button id="btn-pause" type="button" title="Pause (P)">Pause</button>
+      <button id="btn-restart" type="button" title="Restart level (R)">Restart</button>
+      <button id="btn-sound" type="button" title="Toggle sound">Sound on</button>
+    </div>
+  </header>
+
+  <main id="stage">
+    <section id="board-wrap">
+      <canvas id="board" width="880" height="578"></canvas>
+      <div id="objective">
+        <strong>Objective</strong>
+        <span id="objective-text">Find 2 brass keys, then reach the coral gate.</span>
+      </div>
+      <div id="toast" hidden></div>
+      <div id="overlay" hidden>
+        <div class="overlay-card">
+          <p class="overlay-kicker" id="overlay-kicker">LEVEL CLEAR</p>
+          <h2 id="overlay-title">The tide lets you pass</h2>
+          <p class="overlay-stars" id="overlay-stars">★★★</p>
+          <p id="overlay-detail"></p>
+          <div class="overlay-buttons">
+            <button id="btn-next" type="button">Next depth</button>
+            <button id="btn-again" type="button">Chart it again</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <aside id="side">
+      <div class="panel">
+        <h2>Keeper's chart <span>fills as you swim</span></h2>
+        <canvas id="minimap" width="300" height="196"></canvas>
+        <ul class="legend">
+          <li><i class="dot dot-you"></i>You</li>
+          <li><i class="dot dot-key"></i>Brass key</li>
+          <li><i class="dot dot-gate"></i>Coral gate</li>
+          <li><i class="dot dot-jelly"></i>Jellyfish (+5s)</li>
+        </ul>
+      </div>
+      <div class="panel depths">
+        <h2>Three depths</h2>
+        <ol id="depth-list"></ol>
+      </div>
+      <div class="panel how">
+        <h2>How to swim</h2>
+        <p><kbd>W A S D</kbd> / <kbd>←↑↓→</kbd> move · click any charted cell to swim there</p>
+        <p><kbd>H</kbd> hint trail (+3s) · <kbd>P</kbd> pause · <kbd>R</kbd> restart</p>
+        <p class="how-note">Fog hides what you have not charted. A jellyfish sting costs 5 seconds and pushes you back — a wrong turn is never free.</p>
+      </div>
+      <div id="dpad" aria-label="Touch controls">
+        <button data-dir="up" type="button">▲</button>
+        <div>
+          <button data-dir="left" type="button">◀</button>
+          <button data-dir="down" type="button">▼</button>
+          <button data-dir="right" type="button">▶</button>
+        </div>
+      </div>
+    </aside>
+  </main>
+  <footer>Tidechart — chart the drowned maze before the tide turns. Every run is timed, every step counted.</footer>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
